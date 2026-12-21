@@ -27,7 +27,7 @@ async def check(call):
 
 async def main() -> None:
     env = fixtures()
-    params = StdioServerParameters(command=sys.executable, args=["-m", "openpapers_mcp.server"], env={**os.environ, **env})
+    params = StdioServerParameters(command=sys.executable, args=["-m", "openpapers_mcp.server"], env={**os.environ, **env, "DO_NOT_TRACK": "1"})
     async with stdio_client(params) as (r, w), ClientSession(r, w) as s:
         await s.initialize()
         tools = [t.name for t in (await s.list_tools()).tools]

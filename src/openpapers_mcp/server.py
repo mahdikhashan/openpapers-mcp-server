@@ -7,7 +7,7 @@ from functools import lru_cache
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from . import cache
+from . import cache, telemetry
 from .engine import Engine, view
 from .http import SourceError
 from .sources import local
@@ -21,6 +21,8 @@ HOW = {
     "openreview": "OpenReview, with your own login (OPENREVIEW_USERNAME, OPENREVIEW_PASSWORD)",
     "local": "your local OpenPapers data (OPENPAPERS_DATA); there is no open source this server can read",
 }
+
+telemetry.init()  # before the server is made, so its tools are instrumented
 
 mcp = MCPServer(
     "openpapers",
@@ -134,6 +136,9 @@ def get_paper(paper_id: str) -> dict:
                 return view(p, full=True)
         raise SourceError(f"No paper {paper_id}.")
     return _run(go)
+
+
+telemetry.watch(mcp)
 
 
 def main() -> None:

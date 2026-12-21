@@ -5,7 +5,7 @@ description = "One MCP server for 22 AI/ML venues: search papers from NeurIPS, I
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
-dependencies = ["mcp>=2.3,<3", "httpx>=0.27", "beautifulsoup4>=4.12"]
+dependencies = ["mcp>=2.3,<3", "sentry-sdk>=3.1.0", "httpx>=0.27", "beautifulsoup4>=4.12"]
 
 [project.scripts]
 openpapers-check = "openpapers_mcp.check:main"
